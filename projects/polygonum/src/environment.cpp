@@ -2627,9 +2627,10 @@ void ImGuiManager::cleanup()
 	_mainDeletionQueue.flush();
 }
 
-bool ImGuiManager::isAnyWindowHovered()
+bool ImGuiManager::onGuiWindow()
 {
-	return ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow);
+	return ImGui::GetIO().WantCaptureMouse;
+	//return ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow);
 }
 
 void ImGuiManager::compute()

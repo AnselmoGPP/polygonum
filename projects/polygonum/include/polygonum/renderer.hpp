@@ -116,16 +116,16 @@ public:
 	~Renderer();
 
 	std::vector<BindingBuffer> globalBuffers;   //!< Shared between models.
-	//std::vector<BindingBuffer> localBuffers;    //!< Particular to each model. Deleted when model is destroyed.
+	//std::vector<BindingBuffer> localBuffers;   //!< Particular to each model. Deleted when model is destroyed.
 	void addGlobalUbo(const BindingBuffer& bindbuffer);
 
-	void renderLoop();	//!< Create command buffer and start render loop.
+	void renderLoop();   //!< Create command buffer and start render loop.
 
 	key64 newModel(ModelDataInfo& modelInfo);   //!< Create (partially) a new model in the list modelsToLoad. Used for rendering a model.
 	void deleteModel(key64 key);   //!< Move model from list models (or modelsToLoad) to list modelsToDelete. If the model is being fully constructed (by the worker), it waits until it finishes. Note: When the app closes, it destroys Renderer. Thus, don't use this method at app-closing (like in an object destructor): if Renderer is destroyed first, the app may crash.
 
 	ModelData* getModel(key64 key);
-	IOmanager& getIO();			//!< Get access to the IO manager
+	IOmanager& getIO();   //!< Get access to the IO manager
 
 	void setInstances(key64 key, size_t numInstances);
 	void setInstances(std::vector<key64>& keys, size_t numInstances);
@@ -143,7 +143,7 @@ public:
 	int getMaxMemoryAllocationCount();			//!< Max. number of valid memory objects
 	int getMemAllocObjects();					//!< Number of memory allocated objects (must be <= maxMemoryAllocationCount)
 
-	bool isGuiHovered();
+	bool onGuiWindow();
 	std::vector<std::function<void()>>& Renderer::getGui();
 };
 

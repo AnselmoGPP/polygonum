@@ -204,7 +204,7 @@ public:
     /// Instant operations outside the render loop (like data uploads). The submit is not syncronized with the swapchain. Possible optimization: run it on a different queue than the graphics queue, so we could overlap the execution from this with the main render loop.
 	void immediate_submit(std::function<void(VkCommandBuffer cmd)>&& function);
 	void cleanup();
-	bool isAnyWindowHovered();
+	bool onGuiWindow();
 
 private:
 	void init_imgui(const std::string& fontPath, float fontSize);   /// Initialize ImGui: Create descriptor pool and initialize imgui

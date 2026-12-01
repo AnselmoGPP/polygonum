@@ -451,9 +451,9 @@ int Renderer::getMaxMemoryAllocationCount() { return c.deviceData.maxMemoryAlloc
 
 int Renderer::getMemAllocObjects() { return c.memAllocObjects; }
 
-bool Renderer::isGuiHovered()
+bool Renderer::onGuiWindow()
 {
-	return guiManager.isAnyWindowHovered();
+	return guiManager.onGuiWindow();
 }
 
 std::vector<std::function<void()>>& Renderer::getGui()

@@ -144,7 +144,7 @@ enum SC_configs {
 class ShaderCreator
 {
 public:
-	ShaderCreator(const BindingSet& bindings); // Fill screen with texture (forward pass)
+	ShaderCreator(const BindingSet* bindings = nullptr); // Fill screen with texture (forward pass)
 	ShaderCreator(RPtype rendPass, const VertexType& vertexType, const BindingSet& bindings, unsigned numLights); // For 3D rendering
 
 	struct ShaderCode

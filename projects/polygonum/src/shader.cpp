@@ -374,11 +374,11 @@ void DataFromFile::loadVertex()
 }
 */
 
-ShaderCreator::ShaderCreator(const BindingSet& bindings)
+ShaderCreator::ShaderCreator(const BindingSet* bindings)
 	: rpType(forward)
 {
 	setBasics();
-	setBindings(bindings);
+	if (bindings) setBindings(*bindings);
 
 	// Fill window with texture
 	vs.input.push_back("in vec3 inPos;");
